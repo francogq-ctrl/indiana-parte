@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17110E">
+<title>Indiana · Parte da Noite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noite:#17110E;
+    --noite-2:#241B16;
+    --noite-3:#2F241D;
+    --linha:#3D2F26;
+    --areia:#F2E4D2;
+    --areia-mute:#A08D7C;
+    --coral:#FF6B4A;
+    --ambar:#FFB259;
+    --palma:#5C9270;
+    --wa:#005C4B;
+    --wa-txt:#E9EDEF;
+    --r:14px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--noite);
+    color:var(--areia);
+    font-family:'Bricolage Grotesque',system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.45;
+    padding-bottom:132px;
+    background-image:radial-gradient(120% 60% at 50% 0%, #2A1D16 0%, var(--noite) 62%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:480px;margin:0 auto;padding:0 16px;}
+
+  /* header */
+  header{padding:26px 0 18px;}
+  .eyebrow{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--coral);font-weight:600;margin:0 0 6px;
+  }
+  h1{
+    font-size:31px;line-height:1.05;font-weight:800;margin:0;
+    letter-spacing:-.02em;
+  }
+  .data{color:var(--areia-mute);font-size:14px;margin-top:6px;text-transform:capitalize;}
+
+  /* blocos */
+  .bloco{
+    background:var(--noite-2);
+    border:1px solid var(--linha);
+    border-radius:var(--r);
+    padding:16px;margin-bottom:12px;
+  }
+  .titulo{
+    display:flex;align-items:center;gap:8px;
+    font-size:15px;font-weight:600;margin:0 0 4px;
+  }
+  .ajuda{font-size:12.5px;color:var(--areia-mute);margin:0 0 12px;}
+  .sub{
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--areia-mute);font-weight:600;margin:14px 0 8px;
+  }
+  .sub:first-of-type{margin-top:4px;}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:inherit;font-size:15px;font-weight:600;
+    min-height:46px;min-width:46px;padding:0 14px;
+    background:var(--noite-3);color:var(--areia);
+    border:1px solid var(--linha);border-radius:11px;
+    cursor:pointer;transition:background .12s,border-color .12s,color .12s;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--ambar);border-color:var(--ambar);color:#2A1A0A;
+  }
+  .chip.todos{flex:1 0 100%;}
+  .chip.todos[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#2A0F07;}
+
+  /* switch */
+  .switch{
+    display:flex;align-items:center;gap:12px;width:100%;
+    background:transparent;border:0;padding:12px 0 2px;
+    font-family:inherit;font-size:15px;color:var(--areia);
+    cursor:pointer;text-align:left;
+  }
+  .box{
+    width:26px;height:26px;flex:none;border-radius:8px;
+    border:1px solid var(--linha);background:var(--noite-3);
+    display:grid;place-items:center;font-size:15px;color:transparent;
+    transition:background .12s,border-color .12s;
+  }
+  .switch[aria-pressed="true"] .box{background:var(--palma);border-color:var(--palma);color:#fff;}
+
+  /* stepper */
+  .linha-num{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:9px 0;
+  }
+  .linha-num + .linha-num{border-top:1px solid var(--linha);}
+  .linha-num span{font-size:15px;}
+  .stepper{display:flex;align-items:center;gap:4px;}
+  .stepper button{
+    width:42px;height:42px;font-size:22px;font-family:inherit;font-weight:600;
+    background:var(--noite-3);color:var(--areia);
+    border:1px solid var(--linha);border-radius:11px;cursor:pointer;
+    display:grid;place-items:center;line-height:1;
+  }
+  .stepper button:active{background:var(--linha);}
+  .stepper output{
+    min-width:52px;text-align:center;font-size:21px;font-weight:800;
+    font-variant-numeric:tabular-nums;
+  }
+
+  input[type=text]{
+    width:100%;font-family:inherit;font-size:16px;
+    background:var(--noite-3);color:var(--areia);
+    border:1px solid var(--linha);border-radius:11px;
+    padding:13px 14px;margin-top:8px;
+  }
+  input[type=text]::placeholder{color:#6E5B4C;}
+  input[type=text]:focus,.chip:focus-visible,.switch:focus-visible,
+  .stepper button:focus-visible,.lang button:focus-visible,.acao:focus-visible{
+    outline:2px solid var(--coral);outline-offset:2px;
+  }
+  .linha-chegada{display:flex;gap:8px;align-items:center;}
+  .linha-chegada input{margin-top:8px;}
+  .rm{
+    flex:none;width:42px;height:42px;margin-top:8px;
+    background:transparent;border:1px solid var(--linha);border-radius:11px;
+    color:var(--areia-mute);font-size:20px;font-family:inherit;cursor:pointer;
+  }
+  .add{
+    margin-top:10px;width:100%;min-height:44px;
+    background:transparent;border:1px dashed var(--linha);border-radius:11px;
+    color:var(--ambar);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
+  }
+
+  /* idioma */
+  .lang{display:flex;gap:8px;margin-bottom:12px;}
+  .lang button{
+    flex:1;min-height:44px;font-family:inherit;font-size:14px;font-weight:600;
+    background:var(--noite-2);color:var(--areia-mute);
+    border:1px solid var(--linha);border-radius:11px;cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:var(--areia);color:var(--noite);border-color:var(--areia);}
+
+  /* preview */
+  .preview-zona{
+    background:var(--noite-2);border:1px solid var(--linha);
+    border-radius:var(--r);padding:16px;margin-bottom:12px;
+  }
+  .bolha{
+    background:var(--wa);color:var(--wa-txt);
+    border-radius:12px 4px 12px 12px;
+    padding:11px 13px 7px;margin-top:10px;
+    font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+  .bolha b{font-weight:700;}
+  .bolha i{font-style:italic;}
+  .hora{
+    display:block;text-align:right;font-size:11px;
+    color:rgba(233,237,239,.6);margin-top:4px;
+  }
+
+  /* histórico */
+  .hist{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    font-size:12.5px;color:var(--areia-mute);
+    padding:14px 16px;background:var(--noite-2);
+    border:1px solid var(--linha);border-radius:var(--r);margin-bottom:12px;
+  }
+  .hist b{color:var(--areia);font-weight:600;}
+
+  /* barra */
+  .barra{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(23,17,14,.94);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--linha);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  .barra-in{max-width:480px;margin:0 auto;display:flex;gap:8px;}
+  .acao{
+    flex:1;min-height:52px;border-radius:12px;cursor:pointer;
+    font-family:inherit;font-size:16px;font-weight:700;border:1px solid transparent;
+  }
+  .acao.primaria{background:var(--coral);color:#2A0F07;}
+  .acao.primaria.ok{background:var(--palma);color:#fff;}
+  .acao.secundaria{
+    flex:0 0 auto;padding:0 18px;
+    background:transparent;color:var(--areia);border-color:var(--linha);
+  }
+  footer{
+    text-align:center;font-size:11.5px;color:#5C4A3D;
+    padding:6px 0 22px;line-height:1.6;
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Indiana Kite House</p>
+    <h1>Parte da Noite</h1>
+    <p class="data" id="dataHoje"></p>
+  </header>
+
+  <div class="hist" id="hist" hidden>
+    <span>Partes enviados <b id="histN">0</b></span>
+    <span id="histUlt"></span>
+  </div>
+
+  <!-- AR CONDICIONADO -->
+  <section class="bloco">
+    <h2 class="titulo">❄️ Ar condicionado</h2>
+    <p class="ajuda">Toque nos quartos que precisam ligar às 20h.</p>
+
+    <p class="sub">Privativos</p>
+    <div class="chips" id="priv"></div>
+
+    <p class="sub">Compartilhados</p>
+    <div class="chips" id="comp"></div>
+
+    <button class="switch" id="jaLigados" aria-pressed="false">
+      <span class="box">✓</span><span>Já estão ligados</span>
+    </button>
+  </section>
+
+  <!-- CAFÉ -->
+  <section class="bloco">
+    <h2 class="titulo">☕ Café da manhã</h2>
+    <p class="ajuda">Quantas pessoas entram na lista de amanhã.</p>
+
+    <div class="linha-num">
+      <span>Hóspedes inclusos</span>
+      <div class="stepper" data-campo="inclusos">
+        <button type="button" data-d="-1" aria-label="Menos um hóspede incluso">−</button>
+        <output id="out-inclusos">0</output>
+        <button type="button" data-d="1" aria-label="Mais um hóspede incluso">+</button>
+      </div>
+    </div>
+    <div class="linha-num">
+      <span>Não inclusos</span>
+      <div class="stepper" data-campo="naoInclusos">
+        <button type="button" data-d="-1" aria-label="Menos um não incluso">−</button>
+        <output id="out-naoInclusos">0</output>
+        <button type="button" data-d="1" aria-label="Mais um não incluso">+</button>
+      </div>
+    </div>
+
+    <input type="text" id="equipe" placeholder="Equipe de amanhã: Flavia, Olivia e Majo">
+  </section>
+
+  <!-- CHEGADAS -->
+  <section class="bloco">
+    <h2 class="titulo">🛬 Chegadas hoje</h2>
+    <p class="ajuda">Só quem chega depois da recepção fechar. Deixe vazio se não tem.</p>
+    <div id="chegadas"></div>
+    <button class="add" id="addChegada" type="button">+ Adicionar chegada</button>
+  </section>
+
+  <!-- FOLGAS + AVISO -->
+  <section class="bloco">
+    <h2 class="titulo">💤 Folgas e avisos</h2>
+    <p class="ajuda">Opcional.</p>
+    <input type="text" id="folgas" placeholder="Folga amanhã: Evelyn e Matias">
+    <input type="text" id="aviso" placeholder="Aviso do dia (ex: hoje tem fogueira às 19h)">
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="preview-zona">
+    <h2 class="titulo">💬 Como vai chegar no grupo</h2>
+    <div class="lang" id="lang">
+      <button type="button" data-l="pt" aria-pressed="true">Português</button>
+      <button type="button" data-l="es" aria-pressed="false">Español</button>
+      <button type="button" data-l="en" aria-pressed="false">English</button>
+    </div>
+    <div class="bolha" id="bolha"></div>
+  </section>
+
+  <footer>Indiana Kite House · Cumbuco<br>Feito para a recepção. Seis toques e pronto.</footer>
+</div>
+
+<div class="barra">
+  <div class="barra-in">
+    <button class="acao primaria" id="btnCopiar" type="button">Copiar mensagem</button>
+    <button class="acao secundaria" id="btnWa" type="button">WhatsApp</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PRIVATIVOS = ["1","2","3","4","5","6"];
+  var COMPARTILHADOS = [
+    {id:"c1", pt:"1", es:"1", en:"1"},
+    {id:"c2", pt:"2", es:"2", en:"2"},
+    {id:"favela", pt:"Favela", es:"Favela", en:"Favela"},
+    {id:"vol", pt:"Voluntários", es:"Voluntarios", en:"Volunteers"}
+  ];
+
+  var s = {
+    priv: [], comp: [], jaLigados:false,
+    inclusos: 0, naoInclusos: 0,
+    equipe:"", chegadas:[""], folgas:"", aviso:"",
+    lang:"pt"
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ---------- data ---------- */
+  var LOCALE = {pt:"pt-BR", es:"es-AR", en:"en-GB"};
+  function pintarData(){
+    var d = new Date();
+    $("dataHoje").textContent = d.toLocaleDateString(LOCALE[s.lang] || "pt-BR",
+      {weekday:"long", day:"numeric", month:"long"});
+  }
+
+  /* ---------- chips ---------- */
+  function montarChips(){
+    var p = $("priv");
+    p.innerHTML = "";
+    PRIVATIVOS.forEach(function(n){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = n;
+      b.setAttribute("aria-pressed","false");
+      b.setAttribute("aria-label","Privativo " + n);
+      b.onclick = function(){ alterna(s.priv, n); render(); };
+      b.dataset.v = n;
+      p.appendChild(b);
+    });
+    var todos = document.createElement("button");
+    todos.type = "button"; todos.className = "chip todos"; todos.id = "chipTodos";
+    todos.setAttribute("aria-pressed","false");
+    todos.onclick = function(){
+      s.priv = (s.priv.length === PRIVATIVOS.length) ? [] : PRIVATIVOS.slice();
+      render();
+    };
+    p.appendChild(todos);
+
+    var c = $("comp");
+    c.innerHTML = "";
+    COMPARTILHADOS.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip";
+      b.setAttribute("aria-pressed","false");
+      b.onclick = function(){ alterna(s.comp, o.id); render(); };
+      b.dataset.v = o.id;
+      c.appendChild(b);
+    });
+  }
+  function alterna(arr, v){
+    var i = arr.indexOf(v);
+    if (i >= 0) arr.splice(i,1); else arr.push(v);
+  }
+
+  /* ---------- chegadas ---------- */
+  function montarChegadas(){
+    var box = $("chegadas");
+    box.innerHTML = "";
+    s.chegadas.forEach(function(val, i){
+      var row = document.createElement("div");
+      row.className = "linha-chegada";
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.value = val;
+      inp.placeholder = "Renata, 19h, privativo 2";
+      inp.oninput = function(){ s.chegadas[i] = inp.value; desenhar(); };
+      row.appendChild(inp);
+      if (s.chegadas.length > 1){
+        var rm = document.createElement("button");
+        rm.type = "button"; rm.className = "rm"; rm.textContent = "×";
+        rm.setAttribute("aria-label","Remover chegada");
+        rm.onclick = function(){ s.chegadas.splice(i,1); montarChegadas(); desenhar(); };
+        row.appendChild(rm);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- textos ---------- */
+  var T = {
+    pt:{
+      abre:"Oi! Boa noite equipe!",
+      ac:"❄️ *Ar condicionado para ligar - 20 Hrs*",
+      priv:"Privativo:", comp:"Compartilhado:",
+      todos:"TODOS ‼️", nenhum:"Nenhum ❌",
+      e:" e ", y:" e ",
+      ligados:"✔️ *_Já ligados: OK_*",
+      cafe:"☕ *Lista do café da manhã: OK*",
+      hosp:"✅ Hóspedes:", nao:"➖ Não inclusos:",
+      equipe:"➕ Voluntários + Funcionários:",
+      chegadas:"🛬 *Chegam hoje:*",
+      folgas:"💤 *Folga amanhã:*",
+      aviso:"⚠️ *IMPORTANTE*",
+      fecha:"Obrigada!\nThanks! ☺️✨"
+    },
+    es:{
+      abre:"Hola! Buenas noches equipo!",
+      ac:"❄️ *Aires para prender - 20 Hrs*",
+      priv:"Privativos:", comp:"Compartidos:",
+      todos:"TODOS ‼️", nenhum:"Ninguno ❌",
+      e:" y ", y:" y ",
+      ligados:"✔️ *_Ya prendidos: OK_*",
+      cafe:"☕ *Lista del desayuno: OK*",
+      hosp:"✅ Huéspedes:", nao:"➖ No incluidos:",
+      equipe:"➕ Voluntarios + Funcionarios:",
+      chegadas:"🛬 *Llegan hoy:*",
+      folgas:"💤 *Día libre mañana:*",
+      aviso:"⚠️ *IMPORTANTE*",
+      fecha:"Gracias!\nThanks! ☺️✨"
+    },
+    en:{
+      abre:"Hi! Good evening team!",
+      ac:"❄️ *AC to turn on - 8 PM*",
+      priv:"Private rooms:", comp:"Shared rooms:",
+      todos:"ALL OF THEM ‼️", nenhum:"None ❌",
+      e:" and ", y:" and ",
+      ligados:"✔️ *_Already on: OK_*",
+      cafe:"☕ *Breakfast list: OK*",
+      hosp:"✅ Guests:", nao:"➖ Not included:",
+      equipe:"➕ Volunteers + Staff:",
+      chegadas:"🛬 *Arriving today:*",
+      folgas:"💤 *Day off tomorrow:*",
+      aviso:"⚠️ *IMPORTANT*",
+      fecha:"Thank you!\nThanks! ☺️✨"
+    }
+  };
+
+  function unir(arr, sep){
+    if (!arr.length) return "";
+    if (arr.length === 1) return arr[0];
+    return arr.slice(0,-1).join(" + ") + sep + arr[arr.length-1];
+  }
+
+  function montarMensagem(){
+    var t = T[s.lang];
+    var L = [];
+
+    L.push(t.abre, "");
+    L.push(t.ac);
+
+    var pv;
+    if (s.priv.length === PRIVATIVOS.length) pv = t.todos;
+    else if (!s.priv.length) pv = t.nenhum;
+    else pv = unir(PRIVATIVOS.filter(function(n){ return s.priv.indexOf(n) >= 0; }), t.e);
+    L.push(t.priv + " " + pv);
+
+    var cp = COMPARTILHADOS
+      .filter(function(o){ return s.comp.indexOf(o.id) >= 0; })
+      .map(function(o){ return o[s.lang]; });
+    L.push(t.comp + " " + (cp.length ? unir(cp, t.e) : t.nenhum));
+
+    if (s.jaLigados) L.push(t.ligados);
+
+    L.push("", t.cafe);
+    L.push(t.hosp + " " + s.inclusos);
+    if (s.naoInclusos > 0) L.push(t.nao + " " + s.naoInclusos);
+    L.push(t.equipe);
+    if (s.equipe.trim()) L.push("💁🏽‍♀️ " + s.equipe.trim());
+
+    var ch = s.chegadas.filter(function(x){ return x.trim(); });
+    if (ch.length){
+      L.push("", t.chegadas);
+      ch.forEach(function(x){ L.push("• " + x.trim()); });
+    }
+    if (s.folgas.trim()) L.push("", t.folgas + " " + s.folgas.trim());
+    if (s.aviso.trim())  L.push("", t.aviso, s.aviso.trim());
+
+    L.push("", t.fecha);
+    return L.join("\n");
+  }
+
+  /* ---------- render ---------- */
+  function escapar(x){
+    return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function paraHtml(txt){
+    return escapar(txt)
+      .replace(/\*_(.+?)_\*/g, "<b><i>$1</i></b>")
+      .replace(/\*(.+?)\*/g, "<b>$1</b>")
+      .replace(/_(.+?)_/g, "<i>$1</i>");
+  }
+
+  function desenhar(){
+    var msg = montarMensagem();
+    var h = new Date();
+    var hh = String(h.getHours()).padStart(2,"0") + ":" + String(h.getMinutes()).padStart(2,"0");
+    $("bolha").innerHTML = paraHtml(msg) + '<span class="hora">' + hh + ' ✓✓</span>';
+  }
+
+  function render(){
+    Array.prototype.forEach.call($("priv").querySelectorAll(".chip:not(.todos)"), function(b){
+      b.setAttribute("aria-pressed", s.priv.indexOf(b.dataset.v) >= 0 ? "true" : "false");
+    });
+    var td = $("chipTodos");
+    var full = s.priv.length === PRIVATIVOS.length;
+    td.setAttribute("aria-pressed", full ? "true" : "false");
+    td.textContent = full
+      ? ({pt:"Todos os privativos",es:"Todos los privativos",en:"All private rooms"})[s.lang]
+      : ({pt:"Ligar todos",es:"Prender todos",en:"Turn on all"})[s.lang];
+
+    Array.prototype.forEach.call($("comp").querySelectorAll(".chip"), function(b){
+      var o = COMPARTILHADOS.filter(function(x){ return x.id === b.dataset.v; })[0];
+      b.textContent = o[s.lang];
+      b.setAttribute("aria-pressed", s.comp.indexOf(b.dataset.v) >= 0 ? "true" : "false");
+    });
+
+    $("jaLigados").setAttribute("aria-pressed", s.jaLigados ? "true" : "false");
+    $("out-inclusos").textContent = s.inclusos;
+    $("out-naoInclusos").textContent = s.naoInclusos;
+    pintarData();
+    desenhar();
+  }
+
+  /* ---------- eventos ---------- */
+  $("jaLigados").onclick = function(){ s.jaLigados = !s.jaLigados; render(); };
+
+  Array.prototype.forEach.call(document.querySelectorAll(".stepper"), function(st){
+    var campo = st.dataset.campo;
+    Array.prototype.forEach.call(st.querySelectorAll("button"), function(b){
+      b.onclick = function(){
+        s[campo] = Math.max(0, Math.min(99, s[campo] + Number(b.dataset.d)));
+        render();
+      };
+    });
+  });
+
+  $("equipe").oninput = function(){ s.equipe = this.value; desenhar(); };
+  $("folgas").oninput = function(){ s.folgas = this.value; desenhar(); };
+  $("aviso").oninput  = function(){ s.aviso  = this.value; desenhar(); };
+  $("addChegada").onclick = function(){
+    if (s.chegadas.length < 6){ s.chegadas.push(""); montarChegadas(); }
+  };
+
+  Array.prototype.forEach.call($("lang").querySelectorAll("button"), function(b){
+    b.onclick = function(){
+      s.lang = b.dataset.l;
+      Array.prototype.forEach.call($("lang").querySelectorAll("button"), function(o){
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      montarChegadas();
+      render();
+    };
+  });
+
+  /* ---------- copiar / whatsapp ---------- */
+  function copiar(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta); res();
+      }catch(e){ rej(e); }
+    });
+  }
+
+  var LBL = {
+    pt:{copiar:"Copiar mensagem", ok:"Copiado ✓", erro:"Selecione e copie acima"},
+    es:{copiar:"Copiar mensaje",  ok:"Copiado ✓", erro:"Seleccioná y copiá arriba"},
+    en:{copiar:"Copy message",    ok:"Copied ✓",  erro:"Select and copy above"}
+  };
+
+  $("btnCopiar").onclick = function(){
+    var btn = this, msg = montarMensagem();
+    copiar(msg).then(function(){
+      btn.textContent = LBL[s.lang].ok; btn.classList.add("ok");
+      guardar();
+      setTimeout(function(){
+        btn.textContent = LBL[s.lang].copiar; btn.classList.remove("ok");
+      }, 1800);
+    }).catch(function(){
+      btn.textContent = LBL[s.lang].erro;
+      setTimeout(function(){ btn.textContent = LBL[s.lang].copiar; }, 2200);
+    });
+  };
+
+  $("btnWa").onclick = function(){
+    guardar();
+    window.open("https://wa.me/?text=" + encodeURIComponent(montarMensagem()), "_blank");
+  };
+
+  /* ---------- histórico local ---------- */
+  var CHAVE = "indiana_partes_v1";
+  function ler(){
+    try{ return JSON.parse(localStorage.getItem(CHAVE) || "[]"); }
+    catch(e){ return []; }
+  }
+  function guardar(){
+    try{
+      var arr = ler();
+      arr.push({
+        data: new Date().toISOString(),
+        priv: s.priv.slice(), comp: s.comp.slice(), jaLigados: s.jaLigados,
+        inclusos: s.inclusos, naoInclusos: s.naoInclusos,
+        equipe: s.equipe, chegadas: s.chegadas.filter(function(x){ return x.trim(); }),
+        folgas: s.folgas, aviso: s.aviso
+      });
+      localStorage.setItem(CHAVE, JSON.stringify(arr.slice(-400)));
+      pintarHist();
+    }catch(e){ /* modo sem armazenamento: segue funcionando */ }
+  }
+  function pintarHist(){
+    var arr = ler();
+    if (!arr.length) return;
+    $("hist").hidden = false;
+    $("histN").textContent = arr.length;
+    var u = arr[arr.length-1];
+    var lbl = {pt:"último: ", es:"último: ", en:"last: "}[s.lang];
+    $("histUlt").textContent = lbl + u.inclusos + ({pt:" hóspedes",es:" huéspedes",en:" guests"})[s.lang];
+  }
+
+  /* ---------- início ---------- */
+  montarChips();
+  montarChegadas();
+  render();
+  pintarHist();
+})();
+</script>
+</body>
+</html>
